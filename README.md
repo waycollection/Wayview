@@ -9,7 +9,8 @@ your file manager.
 | Key | |
 |---|---|
 | ← → Home End | The picture before, after, first, last |
-| + − 0 1 | Zoom in, out, fit the window, 100% |
+| + − 0 1 | Zoom the picture in, out, to fit, to 100% |
+| Ctrl + − 0 | Make Wayview itself larger, smaller, its own size |
 | Ctrl C | Copy the picture (with Shift the file, with Alt its path) |
 | Ctrl E | Show in folder |
 | R, Shift R | Turn it |

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Wayview
+GenericName=Picture Viewer
+Comment=Look at your pictures
+Keywords=image;photo;picture;viewer;
+Exec=wayview %f
+Icon=wayview
+Terminal=false
+Categories=Graphics;Viewer;
+MimeType=image/png;image/apng;image/jpeg;image/gif;image/webp;image/avif;image/jxl;image/svg+xml;image/svg+xml-compressed;image/bmp;image/tiff;image/vnd.microsoft.icon;image/qoi;
+StartupWMClass=wayview
+StartupNotify=true

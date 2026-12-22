@@ -4,6 +4,7 @@ mod files;
 mod folder;
 mod fonts;
 mod icons;
+mod settings;
 mod view;
 mod viewer;
 

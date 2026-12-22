@@ -3,7 +3,7 @@
 use crate::{
     files,
     folder::{Folder, name},
-    fonts, icons,
+    fonts, icons, settings,
     view::{Place, Space},
 };
 use image::{Frame, RgbaImage};
@@ -132,6 +132,7 @@ impl Viewer {
             pointer_moved: Instant::now(),
         };
         window.focus(&this.focus, cx);
+        window.set_zoom(settings::zoom(), cx);
         this.space = this.space_in(window);
         if let Some(path) = path {
             this.open(&path, window, cx);
@@ -584,10 +585,14 @@ impl Viewer {
             (true, "e") => self.show_in_folder(cx),
             (true, "o") => self.ask(window, cx),
             (true, "w" | "q") => window.remove_window(),
-            (_, "+" | "=") => self.zoom(1.25, None, window, cx),
-            (_, "-") => self.zoom(0.8, None, window, cx),
-            (_, "0") => self.fit(cx),
-            (_, "1") => self.actual_size(None, window, cx),
+            // With Ctrl the app itself, alone the picture.
+            (true, "+" | "=") => self.zoom_app(1, window, cx),
+            (true, "-" | "_") => self.zoom_app(-1, window, cx),
+            (true, "0") => self.zoom_app(0, window, cx),
+            (false, "+" | "=") => self.zoom(1.25, None, window, cx),
+            (false, "-") => self.zoom(0.8, None, window, cx),
+            (false, "0") => self.fit(cx),
+            (false, "1") => self.actual_size(None, window, cx),
             (false, "left" | "backspace") => self.step(-1, window, cx),
             (false, "right" | "space") => self.step(1, window, cx),
             (false, "home") => self.show(0, window, cx),
@@ -604,6 +609,16 @@ impl Viewer {
             _ => return,
         }
         cx.stop_propagation();
+    }
+
+    /// Makes the controls and words larger (1), smaller (-1), or their own size (0). Kept for the
+    /// next time. The picture stays as it is.
+    fn zoom_app(&mut self, step: i32, window: &mut Window, cx: &mut Context<Self>) {
+        let zoom = settings::stepped(window.zoom(), step);
+        window.set_zoom(zoom, cx);
+        cx.background_executor().spawn(async move { settings::keep_zoom(zoom) }).detach();
+        cx.show_toast(Toast::new(format!("{}%", (zoom * 100.).round())));
+        cx.notify();
     }
 
     // Thumbnails.
