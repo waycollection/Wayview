@@ -1,0 +1,23 @@
+[package]
+name = "waypicture"
+description = "Opening pictures for the Way apps: every format, the right way up, scaled fast"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp", "tiff", "ico", "qoi", "rayon"] }
+fast_image_resize = { version = "6", features = ["rayon"] }
+# The version waykit's engine uses, so it's built once.
+resvg = { version = "0.48", default-features = false, features = ["text", "system-fonts", "raster-images"] }
+# Compressed drawings (.svgz).
+flate2 = "1"
+jxl-oxide = { version = "0.12", features = ["image"] }
+avif-parse = "2"
+# AV1, for AVIF.
+alhazen-core = { version = "0.9.1", default-features = false, features = ["native"] }
+kamadak-exif = "0.6"
+
+[dev-dependencies]
+tempfile = "3"

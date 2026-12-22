@@ -1,0 +1,25 @@
+# Wayview
+
+A picture viewer for Wayland, built with [waykit](https://github.com/111citex/waykit), in Rust.
+
+Opens PNG, JPEG, GIF, WebP, AVIF, JPEG XL, SVG, BMP, TIFF, ICO and QOI, and goes through the
+folder with the arrow keys. Copy puts the picture on the clipboard; Show in folder selects it in
+your file manager.
+
+| Key | |
+|---|---|
+| ← → Home End | The picture before, after, first, last |
+| + − 0 1 | Zoom in, out, fit the window, 100% |
+| Ctrl C | Copy the picture (with Shift the file, with Alt its path) |
+| Ctrl E | Show in folder |
+| R, Shift R | Turn it |
+| I | Details |
+| F | Fullscreen |
+| Delete | Move to Trash |
+
+Build it beside waykit:
+
+```sh
+git clone https://github.com/111citex/waykit
+cargo build --release
+```
