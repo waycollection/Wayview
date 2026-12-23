@@ -14,7 +14,7 @@ use waykit::{App, Bounds, Theme, WindowBounds, WindowOptions, application, prelu
 fn main() {
     let path = std::env::args_os().skip(1).find(|argument| !argument.to_string_lossy().starts_with("--")).map(PathBuf::from);
     application().run(move |cx: &mut App| {
-        Theme::black().apply(cx);
+        Theme::follow_settings(Theme::black(), cx);
         cx.text_system().set_default_family(Some(fonts::TEXT.into()));
         let bounds = Bounds::centered(None, size(px(1280.), px(800.)), cx);
         cx.open_window(
