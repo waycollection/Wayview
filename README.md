@@ -1,6 +1,6 @@
 # Wayview
 
-A picture viewer for Wayland, built with [waykit](https://github.com/111citex/waykit), in Rust.
+A picture viewer for Wayland, built with [waykit](https://github.com/waycollection/waykit), in Rust.
 
 Opens PNG, JPEG, GIF, WebP, AVIF, JPEG XL, SVG, BMP, TIFF, ICO and QOI, and goes through the
 folder with the arrow keys. Copy puts the picture on the clipboard; Show in folder selects it in
@@ -21,6 +21,6 @@ your file manager.
 Build it beside waykit:
 
 ```sh
-git clone https://github.com/111citex/waykit
+git clone https://github.com/waycollection/waykit
 cargo build --release
 ```
